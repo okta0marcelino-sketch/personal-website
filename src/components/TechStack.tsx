@@ -3,24 +3,26 @@
 import { motion } from "framer-motion";
 
 const STACK = [
+  { name: "Go", category: "Backend" },
+  { name: "Python", category: "AI & Backend" },
+  { name: "TypeScript", category: "Full-Stack" },
+  { name: "React / Next.js", category: "Frontend" },
+  { name: "PostgreSQL", category: "pgvector, RLS" },
+  { name: "RAG", category: "Hybrid Search & Rerank" },
+  { name: "LLM APIs", category: "OpenAI & Anthropic" },
+  { name: "FastAPI", category: "Python Backend" },
+  { name: "Docker", category: "Deployment" },
+  { name: "GitHub Actions", category: "CI/CD" },
+  { name: "Redis / BullMQ", category: "Queues & Workers" },
+  { name: "Tripay", category: "QRIS, VA, E-Wallets" },
+  { name: "Playwright", category: "Web Automation" },
   { name: "Selenium", category: "Web Automation" },
-  { name: "Playwright", category: "Modern Web/API" },
-  { name: "Cypress", category: "E2E Testing" },
   { name: "Appium", category: "Mobile Automation" },
-  { name: "Postman", category: "API Testing" },
-  { name: "Jira", category: "Test Management" },
-  { name: "Trello", category: "Project Management" },
-  { name: "K6", category: "Performance Testing" },
-  { name: "TypeScript", category: "Primary Language" },
   { name: "Katalon", category: "Automation Testing" },
-  { name: "Jest", category: "API Automation Testing" },
-  { name: "Python", category: "Scripting" },
-  { name: "Javascript", category: "Web Automation" },
-  { name: "Java", category: "Mobile Automation" },
-  { name: "Git", category: "Version Control" },
-  { name: "Gitlab", category: "Version Control" },
-  { name: "Gherkin", category: "BDD" },
-  { name: "Grafana", category: "Monitoring" }
+  { name: "Postman", category: "API Testing" },
+  { name: "JMeter", category: "Load Testing" },
+  { name: "Groovy", category: "Data-Driven Testing" },
+  { name: "Kibana / k8dash", category: "Observability" }
 ];
 
 export default function TechStack() {
@@ -33,7 +35,7 @@ export default function TechStack() {
             Tech Stack
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto">
-            Leveraging cutting-edge tools to ensure maximum test coverage, faster release cycles, and impeccable software quality.
+            From AI backends and full-stack platforms to test automation: the tools I use to ship reliable software.
           </p>
         </div>
 

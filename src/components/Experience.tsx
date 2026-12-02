@@ -200,6 +200,23 @@ export default function Experience() {
             </motion.div>
           ))}
         </div>
+
+        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="glassmorphism rounded-xl border border-white/10 p-6">
+            <h3 className="text-lg font-bold text-white mb-3">Education</h3>
+            <p className="text-sm text-gray-400">
+              Universitas Nasional, B.Sc. Information Systems (GPA 3.62/4.00)
+            </p>
+          </div>
+          <div className="glassmorphism rounded-xl border border-white/10 p-6">
+            <h3 className="text-lg font-bold text-white mb-3">Certifications</h3>
+            <ul className="space-y-1 text-sm text-gray-400">
+              <li>QA Engineer, Sanbercode (July 2023)</li>
+              <li>Junior Web Developer, BNSP (January 2022)</li>
+              <li>Junior Database Administrator, Microsoft (July 2021)</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

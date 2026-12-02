@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SDET Portfolio | Software Development Engineer in Test",
-  description: "Professional portfolio for an SDET specializing in test automation, quality engineering, and CI/CD pipelines.",
+  title: "Marcelino Oktaviansyah | AI Engineer, Full-Stack Engineer & SDET",
+  description: "Portfolio of Marcelino Oktaviansyah: AI and full-stack engineer and SDET with 6+ years in banking, fintech, OTT streaming and telecom. Builds AI gateways, RAG systems and test automation.",
   icons: {
     icon: "/icon.png",
     apple: "/icon.png",
@@ -33,12 +33,11 @@ export default function RootLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "SDET Professional",
-    jobTitle: "Software Development Engineer in Test",
-    url: "https://yourportfolio.com",
+    name: "Marcelino Oktaviansyah",
+    jobTitle: "AI Engineer, Full-Stack Engineer and SDET",
+    url: "https://oktamarcel.vercel.app",
     sameAs: [
-      "https://github.com/marcelino230",
-      "https://linkedin.com/in/yourusername"
+      "https://linkedin.com/in/marcelino-oktaviansyah-7b6767390"
     ]
   };
 

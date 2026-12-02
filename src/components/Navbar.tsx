@@ -65,7 +65,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-2 group">
           <TerminalSquare className="w-8 h-8 text-[oklch(var(--neon-primary))] group-hover:animate-pulse" />
           <span className="text-xl font-bold tracking-tighter text-white">
-            SDET<span className="text-[oklch(var(--neon-primary))]">.</span>PRO
+            OKTA<span className="text-[oklch(var(--neon-primary))]">.</span>DEV
           </span>
         </Link>
 
@@ -92,7 +92,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="/CV_Marcelino_Oktaviansyah_QA_Engineer.pdf"
+            href="/CV_Marcelino_Oktaviansyah_AI_Engineer.pdf"
             download
             onClick={triggerDownload}
             className={`inline-flex items-center gap-2 justify-center rounded-md text-sm font-medium border transition-all h-10 px-4 py-2 cursor-pointer ${
@@ -140,7 +140,7 @@ export default function Navbar() {
                 </Link>
               ))}
               <a
-                href="/CV_Marcelino_Oktaviansyah_QA_Engineer.pdf"
+                href="/CV_Marcelino_Oktaviansyah_AI_Engineer.pdf"
                 download
                 onClick={triggerDownload}
                 className={`w-full py-6 text-lg inline-flex items-center justify-center gap-3 rounded-md font-medium transition-all cursor-pointer ${
