@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Static export: `next build` writes the site to `out/` (deployable to Cloudflare Pages)
+  output: "export",
   reactCompiler: true,
 };
 
