@@ -116,33 +116,35 @@ function ReviewCard({ review, variant }: { review: Review; variant: "cyan" | "ma
   );
 }
 
-function VerticalColumn({
+function HorizontalRow({
   items,
   direction,
   variant,
   duration,
-  className,
 }: {
   items: Review[];
-  direction: "up" | "down";
+  direction: "left" | "right";
   variant: "cyan" | "magenta";
   duration: number;
-  className?: string;
 }) {
   const loop = [...items, ...items];
   return (
-    <div className={cn("relative h-[640px] overflow-hidden", className)}>
-      <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-background to-transparent z-20 pointer-events-none" />
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent z-20 pointer-events-none" />
+    <div className="relative w-full overflow-hidden py-3">
+      <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
+      <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
       <div
         className={cn(
-          "flex flex-col gap-6 pause-on-hover",
-          direction === "up" ? "animate-marquee-up" : "animate-marquee-down"
+          "flex w-max gap-6 px-3 pause-on-hover",
+          direction === "left" ? "animate-marquee" : "animate-marquee-reverse"
         )}
         style={{ "--duration": `${duration}s` } as React.CSSProperties}
       >
         {loop.map((review, i) => (
-          <div key={`${review.name}-${i}`} aria-hidden={i >= items.length ? true : undefined}>
+          <div
+            key={`${review.name}-${i}`}
+            className="w-[300px] md:w-[400px] shrink-0"
+            aria-hidden={i >= items.length ? true : undefined}
+          >
             <ReviewCard review={review} variant={variant} />
           </div>
         ))}
@@ -152,17 +154,14 @@ function VerticalColumn({
 }
 
 export default function Testimonials() {
-  const columns = [
-    REVIEWS.filter((_, i) => i % 3 === 0),
-    REVIEWS.filter((_, i) => i % 3 === 1),
-    REVIEWS.filter((_, i) => i % 3 === 2),
-  ];
+  const firstRow = REVIEWS.slice(0, 5);
+  const secondRow = REVIEWS.slice(5);
 
   return (
     <section id="reviews" className="relative py-24 overflow-hidden">
       <div className="absolute inset-0 mesh-gradient opacity-50" />
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="flex flex-col items-center text-center mb-12">
+      <div className="relative z-10">
+        <div className="container mx-auto px-6 md:px-12 flex flex-col items-center text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 mb-6">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <span className="text-xs font-mono text-primary uppercase tracking-widest">Reviews</span>
@@ -176,11 +175,9 @@ export default function Testimonials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
-          <VerticalColumn items={REVIEWS} direction="up" variant="cyan" duration={90} className="md:hidden" />
-          <VerticalColumn items={columns[0]} direction="up" variant="cyan" duration={45} className="hidden md:block" />
-          <VerticalColumn items={columns[1]} direction="down" variant="magenta" duration={55} className="hidden md:block" />
-          <VerticalColumn items={columns[2]} direction="up" variant="cyan" duration={50} className="hidden md:block" />
+        <div className="space-y-4">
+          <HorizontalRow items={firstRow} direction="left" variant="cyan" duration={50} />
+          <HorizontalRow items={secondRow} direction="right" variant="magenta" duration={55} />
         </div>
       </div>
     </section>
