@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import TechStack from "@/components/TechStack";
+import Experience from "@/components/Experience";
 import ProjectShowcase from "@/components/ProjectShowcase";
-import Testimonials from "@/components/Testimonials";
 import Footer from "@/components/Footer";
 
 export default function Home() {
@@ -12,8 +12,8 @@ export default function Home() {
       <div className="flex-grow">
         <HeroSection />
         <TechStack />
+        <Experience />
         <ProjectShowcase />
-        <Testimonials />
       </div>
       <Footer />
     </main>

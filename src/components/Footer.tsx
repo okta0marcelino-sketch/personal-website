@@ -10,12 +10,12 @@ export default function Footer() {
         <div className="flex items-center gap-3 font-mono">
           <CheckCircle2 className="w-5 h-5 text-green-500 animate-pulse" />
           <span className="text-green-500 font-semibold tracking-wide">
-            [ OK ] All tests passed: 100% Quality Guaranteed
+            [ OK ] Built, tested and shipped to production
           </span>
         </div>
 
         <div className="text-sm text-gray-500 font-mono text-center md:text-right">
-          <p>© {new Date().getFullYear()} Okta.SDET. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Marcelino Oktaviansyah. All rights reserved.</p>
           <p className="text-xs opacity-70 mt-1">
             Built with Next.js & Tailwind CSS
           </p>

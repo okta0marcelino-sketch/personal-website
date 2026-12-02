@@ -31,7 +31,7 @@ export default function HeroSection() {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 w-fit">
             <Activity className="w-4 h-4 text-[oklch(var(--neon-primary))]" />
             <span className="text-sm font-medium text-gray-300 tracking-wide">
-              Automating the Future
+              AI Engineer · Full-Stack · SDET
             </span>
           </div>
 
@@ -71,17 +71,17 @@ export default function HeroSection() {
             </span>
             <br />
             <span className="text-3xl md:text-5xl text-gray-400 font-semibold mt-2 block">
-              Software Development Engineer in Test
+              AI Engineer | Full-Stack Engineer | SDET
             </span>
           </h1>
 
           <p className="text-lg text-gray-400 max-w-xl leading-relaxed">
-            Have 3+ Years using test automation frameworks to guarantee flawless software delivery. If it can be tested, I can automate it.
+            6+ years across banking, fintech, OTT streaming and telecom. I automate testing to guarantee flawless software delivery, and build production AI and full-stack platforms as founder of Lestari Informatika.
           </p>
 
           <div className="flex flex-wrap gap-4 mt-4">
             <a
-              href="/CV_Marcelino_Oktaviansyah_QA_Engineer.pdf"
+              href="/CV_Marcelino_Oktaviansyah_AI_Engineer.pdf"
               download
               onClick={handleDownload}
               className={cn(
@@ -131,7 +131,7 @@ export default function HeroSection() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/sdet_hero_visual.png"
-              alt="QA Automation 3D Visual"
+              alt="Engineering 3D Visual"
               className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
               onError={(e) => {
                 // Fallback if image doesn't exist yet

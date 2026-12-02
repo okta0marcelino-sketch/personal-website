@@ -7,48 +7,42 @@ import Link from "next/link";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const PROJECTS = [
+const PROJECTS: {
+  title: string;
+  description: string;
+  tags: string[];
+  github?: string;
+  live?: string;
+}[] = [
   {
-    title: "E2E OTT Streaming Automation",
-    description: "A comprehensive end-to-end testing suite for a modern ott streaming platform using Katalon",
-    tags: ["Katalon", "Jira", "Trello"],
-    github: "#",
-    live: "#"
+    title: "kilatin.store: AI API Gateway",
+    description: "OpenAI-compatible gateway routing to hundreds of AI models with streaming, fallback, auto-cheapest routing, a Rupiah double-entry wallet, per-request billing and Tripay payments.",
+    tags: ["Go", "React", "PostgreSQL", "Tripay", "Docker", "Caddy"]
   },
   {
-    title: "Website Insurance Admin Automation",
-    description: "A comprehensive end-to-end testing suite for a modern insurance admin platform using Katalon",
-    tags: ["Katalon", "Jira", "Trello", "PostgreSQL", "Gitlab", "Oracle", "Postman"],
-    github: "#",
-    live: "#"
+    title: "Knowledge Base RAG for AI Agents",
+    description: "Multi-tenant RAG service with cited answers, hybrid retrieval (vector + full-text, RRF), reranking, row-level tenant isolation and a golden-set evaluation that blocks bad releases.",
+    tags: ["Python", "FastAPI", "pgvector", "GitHub Actions", "SSE"]
   },
   {
-    title: "E2E E-Commerce Automation",
-    description: "A comprehensive end-to-end testing suite for a modern e-commerce platform using Playwright, and TypeScript",
-    tags: ["Playwright", "TypeScript", "Jira", "Trello"],
-    github: "#",
-    live: "#"
+    title: "Vardora.io: AI SaaS",
+    description: "Monorepo with async image, video and GIF generation using BullMQ/Redis workers and ffmpeg, with live job status over SSE.",
+    tags: ["Next.js", "Node.js", "Prisma", "NextAuth", "Redis"]
   },
   {
-    title: "Apps Pulsa Later, Paylater, Mobile Topup Automation",
-    description: "A comprehensive end-to-end testing suite for a modern financial services platform using Katalon, and Java",
-    tags: ["Katalon", "Jira", "Trello", "PostgreSQL", "Gitlab", "Oracle", "Postman"],
-    github: "#",
-    live: "#"
+    title: "Virtual Office AI",
+    description: "A 3D office where AI agents run real DevOps work on production sites: issue, AI PR, QA, automerge, nightly deploy with auto rollback and 24/7 monitoring.",
+    tags: ["Node.js", "Three.js", "AI Agents"]
   },
   {
-    title: "Mobile Banking, Core Banking, CS Digital",
-    description: "Cross-platform mobile test automation framework designed to assert complex financial transactions and security layers on iOS and Android.",
-    tags: ["Appium", "Java", "Katalon", "Jira", "Trello"],
-    github: "#",
-    live: "#"
+    title: "BNI Direct Test Automation",
+    description: "Automated 100% of SPAN test cases and cut the regression cycle from 5 days to 1 across payroll and bulk payment flows, with a custom PDF reporting module.",
+    tags: ["Groovy", "Katalon", "Postman", "PostgreSQL", "Oracle"]
   },
   {
-    title: "API Automation Test Telco",
-    description: "A comprehensive API automation framework for a leading telecommunications company, ensuring seamless integration and data integrity across multiple services.",
-    tags: ["K6", "Python", "Grafana", "Jira", "Postman", "Gherkin", "PostgreSQL", "Gitlab", "Oracle"],
-    github: "#",
-    live: "#"
+    title: "Lestari Informatika Website",
+    description: "Company website with SEO, a security-audit request flow, a digital-readiness assessment and Zod-validated forms.",
+    tags: ["Next.js", "TypeScript", "Zod"]
   }
 ];
 
@@ -62,7 +56,7 @@ export default function ProjectShowcase() {
             Featured Projects
           </h2>
           <p className="text-gray-400 max-w-2xl text-center">
-            A selection of custom frameworks and automation suites built to tackle complex challenges.
+            A selection of AI platforms, SaaS products and automation suites I have built and run in production.
           </p>
         </div>
 
@@ -93,22 +87,24 @@ export default function ProjectShowcase() {
                     ))}
                   </div>
                 </CardContent>
+                {(project.github || project.live) && (
                 <CardFooter className="gap-4 pt-6 border-t border-white/5">
-                  <Link
+                  {project.github && <Link
                     href={project.github}
                     className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hover:text-[oklch(var(--neon-blue))]")}
                   >
                     <Github className="w-4 h-4 mr-2" />
                     Source Code
-                  </Link>
-                  <Link
+                  </Link>}
+                  {project.live && <Link
                     href={project.live}
                     className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hover:text-[oklch(var(--neon-primary))]")}
                   >
                     <ExternalLink className="w-4 h-4 mr-2" />
                     Live Demo
-                  </Link>
+                  </Link>}
                 </CardFooter>
+                )}
               </Card>
             </motion.div>
           ))}
