@@ -21,7 +21,7 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
 
     // Active Section Detection
-    const sections = ["about", "tech-stack", "projects"];
+    const sections = ["about", "tech-stack", "experience", "projects"];
     const observerOptions = {
       root: null,
       rootMargin: "-20% 0px -70% 0px",
@@ -50,6 +50,7 @@ export default function Navbar() {
   const navLinks = [
     { name: "About", href: "#about", id: "about" },
     { name: "Tech Stack", href: "#tech-stack", id: "tech-stack" },
+    { name: "Experience", href: "#experience", id: "experience" },
     { name: "Projects", href: "#projects", id: "projects" },
     { name: "Contact", href: "https://wa.me/6281324969451", id: "contact", isExternal: true },
   ];

@@ -76,7 +76,7 @@ export default function HeroSection() {
           </h1>
 
           <p className="text-lg text-gray-400 max-w-xl leading-relaxed">
-            Have 3+ Years using test automation frameworks to guarantee flawless software delivery. If it can be tested, I can automate it.
+            6+ years across banking, fintech, OTT streaming and telecom. I automate testing to guarantee flawless software delivery, and build production AI and full-stack platforms as founder of Lestari Informatika.
           </p>
 
           <div className="flex flex-wrap gap-4 mt-4">
