@@ -39,7 +39,7 @@ const PROJECTS: {
     title: "Virtual Office AI",
     description: "A 3D office where AI agents run real DevOps work on production sites: issue, AI PR, QA, automerge, nightly deploy with auto rollback and 24/7 monitoring.",
     tags: ["Node.js", "Three.js", "AI Agents"],
-    preview: {}
+    preview: { url: "https://kantor.lestariakdemika.com/kantor" }
   },
   {
     title: "BNI Direct Test Automation",
