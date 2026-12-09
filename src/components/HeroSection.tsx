@@ -6,6 +6,12 @@ import { Download, ChevronRight, Activity, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 
+// Words are kept whole so the name only wraps between words; `start` keeps the typing delay continuous.
+const NAME_WORDS = "Marcelino Oktaviansyah".split(" ").map((word, index, words) => ({
+  word,
+  start: words.slice(0, index).reduce((n, w) => n + w.length + 1, 0),
+}));
+
 export default function HeroSection() {
   const [isDownloaded, setIsDownloaded] = useState(false);
 
@@ -37,22 +43,26 @@ export default function HeroSection() {
 
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight">
             Hi, I&apos;m{" "}
-            <span className="relative inline-block mt-2">
-              <span className="relative z-10 flex flex-wrap gap-x-[0.1em]">
-                {"Marcelino Oktaviansyah".split("").map((char, index) => (
-                  <motion.span
-                    key={index}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="text-[oklch(0.85_0.15_150)] drop-shadow-[0_0_8px_oklch(0.85_0.15_150/0.4)]"
-                    transition={{
-                      duration: 0.1,
-                      delay: index * 0.05,
-                      ease: "easeIn",
-                    }}
-                  >
-                    {char === " " ? "\u00A0" : char}
-                  </motion.span>
+            <span className="relative inline-block mt-2 text-[clamp(1.75rem,9.5vw,3rem)] sm:text-5xl md:text-7xl">
+              <span className="relative z-10 flex flex-wrap gap-x-[0.3em]">
+                {NAME_WORDS.map(({ word, start }) => (
+                  <span key={word} className="inline-flex gap-x-[0.1em] whitespace-nowrap">
+                    {word.split("").map((char, i) => (
+                      <motion.span
+                        key={i}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="text-[oklch(0.85_0.15_150)] drop-shadow-[0_0_8px_oklch(0.85_0.15_150/0.4)]"
+                        transition={{
+                          duration: 0.1,
+                          delay: (start + i) * 0.05,
+                          ease: "easeIn",
+                        }}
+                      >
+                        {char}
+                      </motion.span>
+                    ))}
+                  </span>
                 ))}
               </span>
               {/* Subtle background glow to lift it from the dark bg */}
