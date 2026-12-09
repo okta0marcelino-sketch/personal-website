@@ -116,36 +116,22 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
-        {/* 3D Visual Section */}
+        {/* Profile Photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="relative lg:h-[600px] flex items-center justify-center p-8"
         >
-          {/* Cybernetic Laboratory container */}
-          <div className="relative w-full aspect-square max-w-lg rounded-2xl glassmorphism flex flex-col items-center justify-center border-white/10 shadow-[0_0_50px_oklch(var(--neon-primary)/0.1)] overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-tr from-[oklch(var(--neon-blue))/10] to-transparent opacity-30" />
-
-            {/* Image will be placed here */}
+          <div className="relative w-full aspect-square max-w-lg rounded-2xl glassmorphism border-white/10 shadow-[0_0_50px_oklch(var(--neon-primary)/0.1)] overflow-hidden group">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/sdet_hero_visual.png"
-              alt="Engineering 3D Visual"
-              className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700"
-              onError={(e) => {
-                // Fallback if image doesn't exist yet
-                e.currentTarget.style.display = 'none';
-              }}
+              src="/profile.png"
+              alt="Marcelino Oktaviansyah"
+              width={800}
+              height={800}
+              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-
-            {/* Pulsing ring */}
-            <div className="absolute w-32 h-32 rounded-full border border-[oklch(var(--neon-primary))] animate-[ping_3s_cubic-bezier(0,0,0.2,1)_infinite]" />
-            <div className="w-16 h-16 bg-[oklch(var(--neon-primary))] rounded-full blur-xl animate-pulse" />
-
-            <p className="mt-8 text-[oklch(var(--neon-primary))] font-mono text-xs uppercase tracking-widest z-10 opacity-50">
-              [ System Active ]
-            </p>
           </div>
         </motion.div>
 
