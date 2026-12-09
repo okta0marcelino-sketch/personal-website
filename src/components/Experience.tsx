@@ -60,7 +60,7 @@ const EXPERIENCES: Job[] = [
       {
         title: "Lestari Informatika website (Next.js, TypeScript)",
         points: [
-          "Built a company website with SEO, a security-audit request flow, a digital-readiness assessment and Zod-validated forms.",
+          "Built a company website with SEO, a security-audit request flow and Zod-validated forms.",
         ],
       },
     ],
@@ -74,10 +74,10 @@ const EXPERIENCES: Job[] = [
     points: [
       "Automated 100% of test cases for the SPAN module (State Treasury and Budget System, integrated with Indonesia's Ministry of Finance) with a suite that runs from the command line.",
       "Cut the regression cycle from 5 days to 1 day with data-driven automation in Groovy and Excel-backed test data covering payroll (InHouse, LLG, FOREX Local) and bulk payment flows (InHouse, Online, LLG, RTGS, BI-Fast, International).",
-      "Found 45 bugs before release in corporate payment flows (payroll, bulk payment, treasury).",
+      "Led junior QA engineers on the BNI Direct project: assigned test scope, reviewed their test cases and scripts, and cleared blockers so each module was tested and delivered.",
+      "Found 45 bugs before release in payroll, bulk payment and treasury flows, validating REST APIs with Postman and transaction data with SQL (PostgreSQL, Oracle).",
       "Wrote SOPs that let 35 manual QA engineers run the automation suite on their own.",
       "Built a custom PDF reporting module that generates execution reports with screenshot evidence and pass/fail summaries for stakeholders.",
-      "Validated REST APIs with Postman and verified transaction data with SQL in PostgreSQL and Oracle.",
     ],
   },
   {
@@ -88,6 +88,7 @@ const EXPERIENCES: Job[] = [
       "MolaTV, ComoTV, ShopComo, Como Football (OTT streaming, e-commerce and web platforms)",
     points: [
       "Built web and mobile automation for MolaTV, ComoTV, ShopComo and Como Football with Selenium, Appium and Katalon.",
+      "Led junior QA engineers: split the testing work across the team, reviewed their test cases and bug reports, and coached them on automation to complete project releases.",
       "Wrote SQL checks for data consistency across PostgreSQL, Oracle, MySQL and MSSQL.",
       "Traced production issues through Kibana and Kubernetes logs (k8dash) to find the failing service.",
     ],
@@ -100,6 +101,7 @@ const EXPERIENCES: Job[] = [
       "KBStar mobile banking, CSsmart customer service portal, CDS insurance platform, core banking T24",
     points: [
       "Built automation in Python, Playwright, Selenium, Appium and Katalon for KBStar mobile banking, the CSsmart customer service portal, the CDS insurance platform and core banking T24.",
+      "Led a team of 10 junior QA engineers for 6 months: planned and divided test scope, reviewed test cases and automation scripts, and mentored the team through project delivery.",
       "Tested REST APIs, validated backend data across PostgreSQL, Oracle, MySQL and MSSQL, and debugged issues through Kibana and k8dash.",
       "Verified implementations against Figma designs and requirements with exploratory testing.",
     ],
@@ -121,8 +123,7 @@ const EXPERIENCES: Job[] = [
     period: "Jan 2022 – Jan 2023",
     summary: "",
     points: [
-      "Built Katalon automation scripts and ran manual testing for the Sinarmas Land website.",
-      "Verified the built system against Figma designs and coordinated test data with other testers.",
+      "Built Katalon automation and ran manual testing for the Sinarmas Land website against Figma designs.",
     ],
   },
 ];
@@ -211,9 +212,9 @@ export default function Experience() {
           <div className="glassmorphism rounded-xl border border-white/10 p-6">
             <h3 className="text-lg font-bold text-white mb-3">Certifications</h3>
             <ul className="space-y-1 text-sm text-gray-400">
-              <li>QA Engineer, Sanbercode (July 2023)</li>
-              <li>Junior Web Developer, BNSP (January 2022)</li>
-              <li>Junior Database Administrator, Microsoft (July 2021)</li>
+              <li>QA Engineer, Sanbercode (2023)</li>
+              <li>Junior Web Developer, BNSP (2022)</li>
+              <li>Junior Database Administrator, Microsoft (2021)</li>
             </ul>
           </div>
         </div>
