@@ -1,12 +1,10 @@
 "use client";
 
-import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import DevicePreview, { type PreviewTarget } from "@/components/DevicePreview";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Github, ExternalLink, Code2, MonitorSmartphone } from "lucide-react";
+import { Github, ExternalLink, Code2 } from "lucide-react";
 import Link from "next/link";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const PROJECTS: {
@@ -15,14 +13,11 @@ const PROJECTS: {
   tags: string[];
   github?: string;
   live?: string;
-  // Opens the device preview. `url` is embedded in an iframe; leave it out for "coming soon".
-  preview?: { url?: string };
 }[] = [
   {
     title: "kilatin.store: AI API Gateway",
     description: "OpenAI-compatible gateway routing to hundreds of AI models with streaming, fallback, auto-cheapest routing, a Rupiah double-entry wallet, per-request billing and Tripay payments.",
-    tags: ["Go", "React", "PostgreSQL", "Tripay", "Docker", "Caddy"],
-    preview: { url: "https://kilatin.store" }
+    tags: ["Go", "React", "PostgreSQL", "Tripay", "Docker", "Caddy"]
   },
   {
     title: "Knowledge Base RAG for AI Agents",
@@ -32,14 +27,12 @@ const PROJECTS: {
   {
     title: "Vardora.io: AI SaaS",
     description: "Monorepo with async image, video and GIF generation using BullMQ/Redis workers and ffmpeg, with live job status over SSE.",
-    tags: ["Next.js", "Node.js", "Prisma", "NextAuth", "Redis"],
-    preview: { url: "https://vardora.io" }
+    tags: ["Next.js", "Node.js", "Prisma", "NextAuth", "Redis"]
   },
   {
     title: "Virtual Office AI",
     description: "A 3D office where AI agents run real DevOps work on production sites: issue, AI PR, QA, automerge, nightly deploy with auto rollback and 24/7 monitoring.",
-    tags: ["Node.js", "Three.js", "AI Agents"],
-    preview: { url: "https://kantor.lestariakdemika.com/kantor" }
+    tags: ["Node.js", "Three.js", "AI Agents"]
   },
   {
     title: "BNI Direct Test Automation",
@@ -54,9 +47,6 @@ const PROJECTS: {
 ];
 
 export default function ProjectShowcase() {
-  const [preview, setPreview] = useState<PreviewTarget | null>(null);
-  const closePreview = useCallback(() => setPreview(null), []);
-
   return (
     <section id="projects" className="py-24 relative mesh-gradient">
       <div className="container mx-auto px-6 md:px-12">
@@ -97,18 +87,8 @@ export default function ProjectShowcase() {
                     ))}
                   </div>
                 </CardContent>
-                {(project.github || project.live || project.preview) && (
+                {(project.github || project.live) && (
                 <CardFooter className="gap-4 pt-6 border-t border-white/5">
-                  {project.preview && (
-                    <button
-                      type="button"
-                      onClick={() => setPreview({ title: project.title, url: project.preview?.url })}
-                      className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "cursor-pointer hover:text-[oklch(var(--neon-primary))]")}
-                    >
-                      <MonitorSmartphone className="w-4 h-4 mr-2" />
-                      Live Preview
-                    </button>
-                  )}
                   {project.github && <Link
                     href={project.github}
                     className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "hover:text-[oklch(var(--neon-blue))]")}
@@ -130,7 +110,6 @@ export default function ProjectShowcase() {
           ))}
         </div>
       </div>
-      <DevicePreview target={preview} onClose={closePreview} />
     </section>
   );
 }
