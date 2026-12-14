@@ -67,7 +67,7 @@ const EXPERIENCES: Job[] = [
   },
   {
     role: "QA Engineer",
-    company: "PT Bank Negara Indonesia (BNI), TSC Department, COE Group",
+    company: "PT Bank Negara Indonesia (BNI)",
     period: "Apr 2026 – Present",
     summary:
       "BNI Direct corporate banking platform: SPAN, Payroll, Bulk Payment, Transfer & Liquidity Management",
