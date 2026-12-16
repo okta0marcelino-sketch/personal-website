@@ -13,8 +13,10 @@ const NAME_WORDS = "Marcelino Oktaviansyah".split(" ").map((word, index, words) 
   start: words.slice(0, index).reduce((n, w) => n + w.length + 1, 0),
 }));
 
-// Wait for the preloader panel to start uncovering the hero before typing the name.
+// Hero animations wait for the preloader panel to start uncovering the hero (seconds after it starts leaving).
+const TEXT_START_DELAY = 0.3;
 const NAME_START_DELAY = 0.5;
+const PHOTO_START_DELAY = 0.5;
 
 export default function HeroSection() {
   const preloaderDone = usePreloaderDone();
@@ -35,8 +37,8 @@ export default function HeroSection() {
         {/* Text Content */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          animate={preloaderDone ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
+          transition={{ duration: 0.8, delay: TEXT_START_DELAY, ease: "easeOut" }}
           className="flex flex-col gap-6"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 w-fit">
@@ -75,7 +77,7 @@ export default function HeroSection() {
 
               <motion.span
                 initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0] }}
+                animate={preloaderDone ? { opacity: [0, 1, 0] } : { opacity: 0 }}
                 transition={{
                   duration: 0.8,
                   repeat: Infinity,
@@ -134,8 +136,8 @@ export default function HeroSection() {
         {/* Profile Photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+          animate={preloaderDone ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
+          transition={{ duration: 0.8, delay: PHOTO_START_DELAY, ease: "easeOut" }}
           className="relative lg:h-[600px] flex items-center justify-center p-8"
         >
           <div className="relative w-full aspect-square max-w-lg rounded-2xl glassmorphism border-white/10 shadow-[0_0_50px_oklch(var(--neon-primary)/0.1)] overflow-hidden group">
