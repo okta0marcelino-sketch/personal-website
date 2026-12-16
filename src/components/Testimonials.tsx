@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, Quote } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { BadgeCheck, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Review {
@@ -116,38 +117,143 @@ function ReviewCard({ review, variant }: { review: Review; variant: "cyan" | "ma
   );
 }
 
+// Pixels per second for the auto-scroll, and how long it stays paused after the visitor scrolls.
+const AUTO_SPEED = 40;
+const RESUME_AFTER_MS = 2500;
+
 function HorizontalRow({
   items,
   direction,
   variant,
-  duration,
+  label,
 }: {
   items: Review[];
   direction: "left" | "right";
   variant: "cyan" | "magenta";
-  duration: number;
+  label: string;
 }) {
   const loop = [...items, ...items];
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedUntil = useRef(0);
+  const pauseRequested = useRef(false);
+  const hovering = useRef(false);
+  const touching = useRef(false);
+  const lastSet = useRef(0);
+
+  // Auto-scroll through the cards, wrapping around seamlessly. The row stays a normal
+  // scroll container, so visitors can swipe, use the wheel/trackpad or the arrow buttons,
+  // and the review text stays selectable.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pos = direction === "right" ? el.scrollWidth / 2 : 0;
+    el.scrollLeft = pos;
+    let last = performance.now();
+    let raf = 0;
+
+    const frame = (now: number) => {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      if (pauseRequested.current) {
+        pausedUntil.current = now + RESUME_AFTER_MS;
+        pauseRequested.current = false;
+      }
+      const half = el.scrollWidth / 2;
+      const active = !reduced && !hovering.current && !touching.current && now >= pausedUntil.current;
+      pos = active ? pos + (direction === "left" ? 1 : -1) * AUTO_SPEED * dt : el.scrollLeft;
+      if (half > 0) {
+        if (pos >= half) pos -= half;
+        if (pos <= 0) pos += half;
+      }
+      if (Math.abs(el.scrollLeft - pos) > 0.5 || active) {
+        el.scrollLeft = pos;
+        lastSet.current = el.scrollLeft;
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [direction]);
+
+  const pause = () => {
+    // The animation frame turns this into a resume time.
+    pauseRequested.current = true;
+  };
+
+  // Any scroll the auto-scroll did not make (finger swipe and its momentum, wheel,
+  // trackpad, keyboard) pauses it, so it never fights the visitor.
+  const onScroll = () => {
+    const el = scrollerRef.current;
+    if (el && Math.abs(el.scrollLeft - lastSet.current) > 1) pause();
+  };
+
+  const step = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    pause();
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 24), behavior: "smooth" });
+  };
+
+  const arrow = (dir: -1 | 1) => (
+    <button
+      type="button"
+      onClick={() => step(dir)}
+      aria-label={`${label}: scroll ${dir < 0 ? "left" : "right"}`}
+      className={cn(
+        "absolute top-1/2 z-30 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-gray-200 backdrop-blur transition-colors hover:border-[oklch(var(--neon-primary))] hover:text-white md:flex",
+        dir < 0 ? "left-4" : "right-4"
+      )}
+    >
+      {dir < 0 ? <ChevronLeft className="h-5 w-5" aria-hidden="true" /> : <ChevronRight className="h-5 w-5" aria-hidden="true" />}
+    </button>
+  );
+
   return (
-    <div className="relative w-full overflow-hidden py-3">
+    <div
+      className="relative w-full"
+      onMouseEnter={() => (hovering.current = true)}
+      onMouseLeave={() => (hovering.current = false)}
+    >
       <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
+      {arrow(-1)}
+      {arrow(1)}
       <div
-        className={cn(
-          "flex w-max gap-6 px-3 pause-on-hover",
-          direction === "left" ? "animate-marquee" : "animate-marquee-reverse"
-        )}
-        style={{ "--duration": `${duration}s` } as React.CSSProperties}
+        ref={scrollerRef}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        onScroll={onScroll}
+        onWheel={pause}
+        onKeyDown={pause}
+        onTouchStart={() => {
+          touching.current = true;
+          pause();
+        }}
+        onTouchEnd={() => {
+          touching.current = false;
+          pause();
+        }}
+        onTouchCancel={() => {
+          touching.current = false;
+          pause();
+        }}
+        className="no-scrollbar overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y py-3 focus-visible:outline-none"
       >
-        {loop.map((review, i) => (
-          <div
-            key={`${review.name}-${i}`}
-            className="w-[300px] md:w-[400px] shrink-0"
-            aria-hidden={i >= items.length ? true : undefined}
-          >
-            <ReviewCard review={review} variant={variant} />
-          </div>
-        ))}
+        <div className="flex w-max gap-6 px-3">
+          {loop.map((review, i) => (
+            <div
+              key={`${review.name}-${i}`}
+              data-card
+              className="w-[300px] md:w-[400px] shrink-0"
+              aria-hidden={i >= items.length ? true : undefined}
+            >
+              <ReviewCard review={review} variant={variant} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -176,8 +282,8 @@ export default function Testimonials() {
         </div>
 
         <div className="space-y-4">
-          <HorizontalRow items={firstRow} direction="left" variant="cyan" duration={50} />
-          <HorizontalRow items={secondRow} direction="right" variant="magenta" duration={55} />
+          <HorizontalRow items={firstRow} direction="left" variant="cyan" label="Reviews, row 1" />
+          <HorizontalRow items={secondRow} direction="right" variant="magenta" label="Reviews, row 2" />
         </div>
       </div>
     </section>
