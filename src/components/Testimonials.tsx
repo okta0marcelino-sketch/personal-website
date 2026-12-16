@@ -1,6 +1,7 @@
 "use client";
 
-import { BadgeCheck, Quote } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { BadgeCheck, ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Review {
@@ -116,38 +117,142 @@ function ReviewCard({ review, variant }: { review: Review; variant: "cyan" | "ma
   );
 }
 
+// Pixels per second for the auto-scroll, and how long it stays paused after the visitor scrolls.
+const AUTO_SPEED = 40;
+const RESUME_AFTER_MS = 2500;
+
 function HorizontalRow({
   items,
   direction,
   variant,
-  duration,
+  label,
 }: {
   items: Review[];
   direction: "left" | "right";
   variant: "cyan" | "magenta";
-  duration: number;
+  label: string;
 }) {
   const loop = [...items, ...items];
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const pausedUntil = useRef(0);
+  const pauseRequested = useRef(false);
+  const hovering = useRef(false);
+
+  // Auto-scroll through the cards, wrapping around seamlessly. The row stays a normal
+  // scroll container, so visitors can swipe, drag, use the wheel or the arrow buttons.
+  useEffect(() => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let pos = direction === "right" ? el.scrollWidth / 2 : 0;
+    el.scrollLeft = pos;
+    let last = performance.now();
+    let raf = 0;
+
+    const frame = (now: number) => {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      if (pauseRequested.current) {
+        pausedUntil.current = now + RESUME_AFTER_MS;
+        pauseRequested.current = false;
+      }
+      const half = el.scrollWidth / 2;
+      const active = !reduced && !hovering.current && now >= pausedUntil.current;
+      pos = active ? pos + (direction === "left" ? 1 : -1) * AUTO_SPEED * dt : el.scrollLeft;
+      if (half > 0) {
+        if (pos >= half) pos -= half;
+        if (pos <= 0) pos += half;
+      }
+      if (Math.abs(el.scrollLeft - pos) > 0.5 || active) el.scrollLeft = pos;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, [direction]);
+
+  const pause = () => {
+    // The animation frame turns this into a resume time.
+    pauseRequested.current = true;
+  };
+
+  // Drag to scroll with a mouse (touch devices scroll natively).
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    pause();
+    if (e.pointerType !== "mouse" || !scrollerRef.current) return;
+    drag.current = { x: e.clientX, left: scrollerRef.current.scrollLeft };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!drag.current || !scrollerRef.current) return;
+    pause();
+    scrollerRef.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
+  };
+  const endDrag = () => {
+    drag.current = null;
+  };
+
+  const step = (dir: -1 | 1) => {
+    const el = scrollerRef.current;
+    if (!el) return;
+    pause();
+    const card = el.querySelector<HTMLElement>("[data-card]");
+    el.scrollBy({ left: dir * ((card?.offsetWidth ?? 320) + 24), behavior: "smooth" });
+  };
+
+  const arrow = (dir: -1 | 1) => (
+    <button
+      type="button"
+      onClick={() => step(dir)}
+      aria-label={`${label}: scroll ${dir < 0 ? "left" : "right"}`}
+      className={cn(
+        "absolute top-1/2 z-30 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-background/80 text-gray-200 backdrop-blur transition-colors hover:border-[oklch(var(--neon-primary))] hover:text-white md:flex",
+        dir < 0 ? "left-4" : "right-4"
+      )}
+    >
+      {dir < 0 ? <ChevronLeft className="h-5 w-5" aria-hidden="true" /> : <ChevronRight className="h-5 w-5" aria-hidden="true" />}
+    </button>
+  );
+
   return (
-    <div className="relative w-full overflow-hidden py-3">
+    <div
+      className="relative w-full"
+      onMouseEnter={() => (hovering.current = true)}
+      onMouseLeave={() => {
+        hovering.current = false;
+        endDrag();
+      }}
+    >
       <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
+      {arrow(-1)}
+      {arrow(1)}
       <div
-        className={cn(
-          "flex w-max gap-6 px-3 pause-on-hover",
-          direction === "left" ? "animate-marquee" : "animate-marquee-reverse"
-        )}
-        style={{ "--duration": `${duration}s` } as React.CSSProperties}
+        ref={scrollerRef}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        onWheel={pause}
+        onTouchStart={pause}
+        onKeyDown={pause}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className="no-scrollbar overflow-x-auto py-3 cursor-grab active:cursor-grabbing select-none focus-visible:outline-none"
       >
-        {loop.map((review, i) => (
-          <div
-            key={`${review.name}-${i}`}
-            className="w-[300px] md:w-[400px] shrink-0"
-            aria-hidden={i >= items.length ? true : undefined}
-          >
-            <ReviewCard review={review} variant={variant} />
-          </div>
-        ))}
+        <div className="flex w-max gap-6 px-3">
+          {loop.map((review, i) => (
+            <div
+              key={`${review.name}-${i}`}
+              data-card
+              className="w-[300px] md:w-[400px] shrink-0"
+              aria-hidden={i >= items.length ? true : undefined}
+            >
+              <ReviewCard review={review} variant={variant} />
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -176,8 +281,8 @@ export default function Testimonials() {
         </div>
 
         <div className="space-y-4">
-          <HorizontalRow items={firstRow} direction="left" variant="cyan" duration={50} />
-          <HorizontalRow items={secondRow} direction="right" variant="magenta" duration={55} />
+          <HorizontalRow items={firstRow} direction="left" variant="cyan" label="Reviews, row 1" />
+          <HorizontalRow items={secondRow} direction="right" variant="magenta" label="Reviews, row 2" />
         </div>
       </div>
     </section>
