@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
+import { markPreloaderDone } from "@/lib/preloader";
 
 // Greetings cycled while the page loads; the first one stays a little longer.
 const WORDS = ["Hello", "Halo", "Bonjour", "Ciao", "Olá", "やあ", "Hallå", "Guten Tag", "Hallo"];
@@ -109,6 +110,7 @@ export default function Preloader() {
       if ((progress >= 1 && pageLoaded) || elapsed >= MAX_WAIT_MS) {
         setPercent(100);
         setLoading(false);
+        markPreloaderDone();
         return;
       }
       raf = requestAnimationFrame(tick);

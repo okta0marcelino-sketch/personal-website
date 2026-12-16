@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { Download, ChevronRight, Activity, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { usePreloaderDone } from "@/lib/preloader";
 
 // Words are kept whole so the name only wraps between words; `start` keeps the typing delay continuous.
 const NAME_WORDS = "Marcelino Oktaviansyah".split(" ").map((word, index, words) => ({
@@ -12,7 +13,11 @@ const NAME_WORDS = "Marcelino Oktaviansyah".split(" ").map((word, index, words) 
   start: words.slice(0, index).reduce((n, w) => n + w.length + 1, 0),
 }));
 
+// Wait for the preloader panel to start uncovering the hero before typing the name.
+const NAME_START_DELAY = 0.5;
+
 export default function HeroSection() {
+  const preloaderDone = usePreloaderDone();
   const [isDownloaded, setIsDownloaded] = useState(false);
 
   const handleDownload = () => {
@@ -51,11 +56,11 @@ export default function HeroSection() {
                       <motion.span
                         key={i}
                         initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
+                        animate={{ opacity: preloaderDone ? 1 : 0 }}
                         className="text-[oklch(0.85_0.15_150)] drop-shadow-[0_0_8px_oklch(0.85_0.15_150/0.4)]"
                         transition={{
                           duration: 0.1,
-                          delay: (start + i) * 0.05,
+                          delay: NAME_START_DELAY + (start + i) * 0.05,
                           ease: "easeIn",
                         }}
                       >
