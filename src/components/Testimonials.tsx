@@ -137,9 +137,12 @@ function HorizontalRow({
   const pausedUntil = useRef(0);
   const pauseRequested = useRef(false);
   const hovering = useRef(false);
+  const touching = useRef(false);
+  const lastSet = useRef(0);
 
   // Auto-scroll through the cards, wrapping around seamlessly. The row stays a normal
-  // scroll container, so visitors can swipe, drag, use the wheel or the arrow buttons.
+  // scroll container, so visitors can swipe, use the wheel/trackpad or the arrow buttons,
+  // and the review text stays selectable.
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el) return;
@@ -157,13 +160,16 @@ function HorizontalRow({
         pauseRequested.current = false;
       }
       const half = el.scrollWidth / 2;
-      const active = !reduced && !hovering.current && now >= pausedUntil.current;
+      const active = !reduced && !hovering.current && !touching.current && now >= pausedUntil.current;
       pos = active ? pos + (direction === "left" ? 1 : -1) * AUTO_SPEED * dt : el.scrollLeft;
       if (half > 0) {
         if (pos >= half) pos -= half;
         if (pos <= 0) pos += half;
       }
-      if (Math.abs(el.scrollLeft - pos) > 0.5 || active) el.scrollLeft = pos;
+      if (Math.abs(el.scrollLeft - pos) > 0.5 || active) {
+        el.scrollLeft = pos;
+        lastSet.current = el.scrollLeft;
+      }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -175,21 +181,11 @@ function HorizontalRow({
     pauseRequested.current = true;
   };
 
-  // Drag to scroll with a mouse (touch devices scroll natively).
-  const drag = useRef<{ x: number; left: number } | null>(null);
-  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    pause();
-    if (e.pointerType !== "mouse" || !scrollerRef.current) return;
-    drag.current = { x: e.clientX, left: scrollerRef.current.scrollLeft };
-    e.currentTarget.setPointerCapture(e.pointerId);
-  };
-  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!drag.current || !scrollerRef.current) return;
-    pause();
-    scrollerRef.current.scrollLeft = drag.current.left - (e.clientX - drag.current.x);
-  };
-  const endDrag = () => {
-    drag.current = null;
+  // Any scroll the auto-scroll did not make (finger swipe and its momentum, wheel,
+  // trackpad, keyboard) pauses it, so it never fights the visitor.
+  const onScroll = () => {
+    const el = scrollerRef.current;
+    if (el && Math.abs(el.scrollLeft - lastSet.current) > 1) pause();
   };
 
   const step = (dir: -1 | 1) => {
@@ -218,10 +214,7 @@ function HorizontalRow({
     <div
       className="relative w-full"
       onMouseEnter={() => (hovering.current = true)}
-      onMouseLeave={() => {
-        hovering.current = false;
-        endDrag();
-      }}
+      onMouseLeave={() => (hovering.current = false)}
     >
       <div className="absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-background to-transparent z-20 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-background to-transparent z-20 pointer-events-none" />
@@ -232,14 +225,22 @@ function HorizontalRow({
         role="region"
         aria-label={label}
         tabIndex={0}
+        onScroll={onScroll}
         onWheel={pause}
-        onTouchStart={pause}
         onKeyDown={pause}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        className="no-scrollbar overflow-x-auto py-3 cursor-grab active:cursor-grabbing select-none focus-visible:outline-none"
+        onTouchStart={() => {
+          touching.current = true;
+          pause();
+        }}
+        onTouchEnd={() => {
+          touching.current = false;
+          pause();
+        }}
+        onTouchCancel={() => {
+          touching.current = false;
+          pause();
+        }}
+        className="no-scrollbar overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y py-3 focus-visible:outline-none"
       >
         <div className="flex w-max gap-6 px-3">
           {loop.map((review, i) => (
