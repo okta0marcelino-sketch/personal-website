@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import ScrollProgress from "@/components/ScrollProgress";
+import Preloader from "@/components/Preloader";
 import { ResumeDownloadProvider } from "@/context/ResumeDownloadContext";
 
 const geistSans = Geist({
@@ -63,6 +64,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <ResumeDownloadProvider>
+            <Preloader />
             <ScrollProgress />
             {children}
           </ResumeDownloadProvider>
