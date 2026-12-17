@@ -105,3 +105,6 @@ header[data-phase=night] .fishing {filter:brightness(.78) saturate(.65) drop-sha
 @media(max-width:760px){
   .landscape {height:98vw;width:calc(98vw * 1672 / 941)}
 }
+
+header:is([data-phase=morning],[data-phase=day]) .lights {display:none}
+header:is([data-phase=morning],[data-phase=day]) {--paper:#f4fbff}

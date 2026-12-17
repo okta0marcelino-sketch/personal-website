@@ -54,6 +54,8 @@ const fish = [
 ];
 
 function paint(c: CanvasRenderingContext2D, t:number) {
+  const phase=c.canvas.closest("header")?.dataset.phase;
+  const sparkle=phase==="morning" || phase==="day" ? "#ffffff" : palette.y;
   c.clearRect(0,0,240,200);
   const {sin,cos,round,PI} = Math;
   function dot(x:number,y:number,color:string,w=1,h=w) {
@@ -93,7 +95,7 @@ function paint(c: CanvasRenderingContext2D, t:number) {
       if(k%20<4) continue;
       const angle=PI*k/40;
       const radius=(5+16*r)*swell;
-      dot(62+radius*cos(angle),surface+radius*.19*sin(angle),"#fff9cf",2,1);
+      dot(62+radius*cos(angle),surface+radius*.19*sin(angle),sparkle,2,1);
     }
   }
   c.globalAlpha=1;
@@ -107,7 +109,7 @@ function paint(c: CanvasRenderingContext2D, t:number) {
   if(t>2 && t<2.22) dot(161,108+round(bob),palette.w,18,2);
 
   // Flex the pole between the paws and the line.
-  line(tipX,tipY,hookX,hookY,c.canvas.closest("header")?.dataset.phase==="night"?"#ccc7b7":ink);
+  line(tipX,tipY,hookX,hookY,phase==="night"?"#ccc7b7":ink);
   for(let i=0;i<=110;i++){
     const f=i/110;
     const x=172+(tipX-172)*f;
@@ -135,20 +137,20 @@ function paint(c: CanvasRenderingContext2D, t:number) {
     const age=(t-start)/.68;
     if(age<0 || age>1) continue;
     for(let i=-4;i<=4;i++){
-      dot(62+i*age*12,surface-age*(1-age)*(76+46*cos(i*4)),"#fff6c9",3);
+      dot(62+i*age*12,surface-age*(1-age)*(76+46*cos(i*4)),sparkle,3);
     }
   }
   if(t>2.4 && t<3.35){
     dot(174,73,ink,5,12);
     dot(174,88,ink,5);
-    dot(175,73,palette.y,3,10);
+    dot(175,73,sparkle,3,10);
   }
   if(t>3.2 && t<5.1){
     for(const side of [-1,1]){
       const x=hookX+side*23,y=hookY+10+side*9;
       const r=round(3+2*sin(t*10+side));
-      line(x-r,y,x+r,y,palette.y,2);
-      line(x,y-r,x,y+r,palette.y,2);
+      line(x-r,y,x+r,y,sparkle,2);
+      line(x,y-r,x,y+r,sparkle,2);
     }
   }
 }

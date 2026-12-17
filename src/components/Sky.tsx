@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 const skies = {
-  morning: ["#a1dafa","#fff3cd","#fffce3","#ffffff"],
-  day: ["#70c5ff","#d9f6ff","#fffde2","#ffffff"],
+  morning: ["#a1dafa","#d8f3ff","#f8fdff","#ffffff"],
+  day: ["#70c5ff","#d9f6ff","#ffffff","#ffffff"],
   evening: ["#ffdb86","#ff9061","#fff899","#ffe6a3"],
   night: ["#03040c","#434474","#fff8d0","#858ac0"],
 };
@@ -36,7 +36,6 @@ function terrain(ctx:CanvasRenderingContext2D, source:HTMLImageElement, phase:Ph
     // Follow the edge of the cliff so the reflected light reaches the shore.
     const edge = y<756 ? 1170 : y<811 ? 1170-(y-756)*2.4 : 1038-(y-811)*.75;
     const distant=x<edge && y>=610;
-    const fade=Math.min(1,Math.max(0,(edge-x)/38));
     const light=.35*r+.5*g+.15*b;
     const foreground=!distant && (!sky || x>=1290);
     // The laptop panel is a slanted quadrilateral in the original illustration.
@@ -50,16 +49,25 @@ function terrain(ctx:CanvasRenderingContext2D, source:HTMLImageElement, phase:Ph
       pixels[i+1]=screen ? 194 : light*.43*moon+glow*50;
       pixels[i+2]=screen ? 228 : light*.73*moon+12+glow*80;
     } else if(phase!=="evening"){
-      if(foreground){
+      if(screen){
+        pixels[i]=201;
+        pixels[i+1]=236;
+        pixels[i+2]=255;
+      } else if(foreground && r>g+15 && r>b+15){
+        // Replace sunset rim light and golden grass with cool reflected daylight.
+        const grass=y>740 && light<175;
+        pixels[i]=light*(grass ? .48:.88);
+        pixels[i+1]=light*1.1;
+        pixels[i+2]=light*(grass ? .84:1.22)+12;
+      } else if(foreground){
         const sun=phase==="morning"?12:20;
         pixels[i]=r*.82+sun;
         pixels[i+1]=g*.99+sun;
         pixels[i+2]=b*.87+sun+light*.24;
       } else {
-        const mix=sky?1:fade;
-        pixels[i]=r+(light*(phase==="morning" ? .86 : .66)-r)*mix;
-        pixels[i+1]=g+(light*1.07-g)*mix;
-        pixels[i+2]=b+(light*1.23+13-b)*mix;
+        pixels[i]=light*(phase==="morning" ? .86 : .66);
+        pixels[i+1]=light*1.07;
+        pixels[i+2]=light*1.23+13;
       }
     }
   }
