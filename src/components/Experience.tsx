@@ -1,8 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Briefcase } from "lucide-react";
-
 interface Project {
   title: string;
   points: string[];
@@ -128,97 +123,23 @@ const EXPERIENCES: Job[] = [
   },
 ];
 
-function BulletList({ points }: { points: string[] }) {
-  return (
-    <ul className="space-y-2">
-      {points.map((point) => (
-        <li key={point} className="flex gap-3 text-sm text-gray-400 leading-relaxed">
-          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[oklch(var(--neon-primary))]" />
-          <span>{point}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 export default function Experience() {
   return (
-    <section id="experience" className="py-24 relative">
-      <div className="container mx-auto px-6 md:px-12">
-        <div className="flex flex-col items-center mb-16">
-          <Briefcase className="w-12 h-12 text-[oklch(var(--neon-primary))] mb-4 opacity-80" />
-          <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mb-4">
-            Work Experience
-          </h2>
-          <p className="text-gray-400 max-w-2xl text-center">
-            6+ years across banking, fintech, OTT streaming and telecom, from test automation to
-            building production AI platforms.
-          </p>
-        </div>
-
-        <div className="relative max-w-4xl mx-auto border-l border-white/10 pl-8 md:pl-10 space-y-12">
-          {EXPERIENCES.map((job, index) => (
-            <motion.div
-              key={`${job.company}-${job.period}`}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ delay: Math.min(index * 0.05, 0.2), duration: 0.5 }}
-              className="relative"
-            >
-              <span className="absolute -left-[41px] md:-left-[49px] top-2 h-4 w-4 rounded-full border-2 border-[oklch(var(--neon-primary))] bg-background shadow-[0_0_8px_oklch(var(--neon-primary)/0.6)]" />
-
-              <div className="glassmorphism rounded-xl border border-white/10 p-6 hover:border-[oklch(var(--neon-primary))]/40 transition-colors">
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-1 mb-2">
-                  <h3 className="text-xl font-bold text-white">
-                    {job.role}
-                    <span className="text-[oklch(var(--neon-primary))]">, {job.company}</span>
-                  </h3>
-                  <span className="text-sm font-mono text-gray-400 whitespace-nowrap">
-                    {job.period}
-                  </span>
-                </div>
-
-                {job.summary && (
-                  <p className="text-sm italic text-gray-500 mb-4">{job.summary}</p>
-                )}
-
-                {job.points && <BulletList points={job.points} />}
-
-                {job.projects && (
-                  <div className="space-y-6">
-                    {job.projects.map((project) => (
-                      <div key={project.title}>
-                        <h4 className="text-sm font-semibold text-gray-200 mb-2">
-                          {project.title}
-                        </h4>
-                        <BulletList points={project.points} />
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </motion.div>
+    <section id="experience">
+      <h2>Experience</h2>
+      {EXPERIENCES.map(job => (
+        <details key={job.company}>
+          <summary><span>{job.company}<small>{job.role}</small></span><time>{job.period}</time></summary>
+          <p>{job.summary}</p>
+          {job.projects?.map(project => (
+            <div key={project.title}>
+              <h3>{project.title}</h3>
+              <ul>{project.points.map(point => <li key={point}>{point}</li>)}</ul>
+            </div>
           ))}
-        </div>
-
-        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="glassmorphism rounded-xl border border-white/10 p-6">
-            <h3 className="text-lg font-bold text-white mb-3">Education</h3>
-            <p className="text-sm text-gray-400">
-              Universitas Nasional, B.Sc. Information Systems (GPA 3.62/4.00)
-            </p>
-          </div>
-          <div className="glassmorphism rounded-xl border border-white/10 p-6">
-            <h3 className="text-lg font-bold text-white mb-3">Certifications</h3>
-            <ul className="space-y-1 text-sm text-gray-400">
-              <li>QA Engineer, Sanbercode (2023)</li>
-              <li>Junior Web Developer, BNSP (2022)</li>
-              <li>Junior Database Administrator, Microsoft (2021)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
+          {job.points && <ul>{job.points.map(point => <li key={point}>{point}</li>)}</ul>}
+        </details>
+      ))}
     </section>
   );
 }

@@ -1,21 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource/pixelify-sans/700.css";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import ScrollProgress from "@/components/ScrollProgress";
-import Preloader from "@/components/Preloader";
-import { ResumeDownloadProvider } from "@/context/ResumeDownloadContext";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Marcelino Oktaviansyah | AI Engineer, Full-Stack Engineer & SDET",
@@ -50,26 +36,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased text-foreground",
-          geistSans.variable,
-          geistMono.variable
-        )}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          forcedTheme="dark"
-          disableTransitionOnChange
-        >
-          <ResumeDownloadProvider>
-            <Preloader />
-            <ScrollProgress />
-            {children}
-          </ResumeDownloadProvider>
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
