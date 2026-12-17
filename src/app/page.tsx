@@ -1,3 +1,4 @@
+import FishingCat from "@/components/FishingCat";
 import { ArrowDown, ArrowUpRight, Download, ArrowUp } from "lucide-react";
 import TechStack from "@/components/TechStack";
 import Experience from "@/components/Experience";
@@ -38,6 +39,7 @@ export default function Home() {
             <a className="btn" href={whatsapp}>Let’s talk <ArrowUpRight size={19}/></a>
           </div>
         </div>
+        <FishingCat />
         <div aria-hidden="true" className="lights"><i/><i/><i/><i/><i/></div>
       </header>
       <ProjectShowcase />

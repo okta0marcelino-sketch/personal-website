@@ -77,3 +77,20 @@ footer h2 {margin:0 auto 0 0}
   footer {font-size:14px}
   footer a {gap:2px}
 }
+
+.fishing {
+  position:absolute;
+  bottom:0;
+  right:28.229665%;
+  width:28.708134%;
+  height:42.50797%;
+  pointer-events:none;
+  image-rendering:pixelated;
+}
+@media(max-width:760px) {
+  .fishing {
+    right:calc(98vw * 472 / 941);
+    width:calc(98vw * 480 / 941);
+    height:calc(98vw * 400 / 941);
+  }
+}
