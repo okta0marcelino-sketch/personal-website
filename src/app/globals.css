@@ -3,7 +3,7 @@
 body {margin:0;background:var(--ink);color:var(--paper);font:17px/1.55 "Space Grotesk Variable",sans-serif}
 a {color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:10px;font-weight:650}
 h1,h2,h3,p,ul,blockquote {margin:0}
-header {position:relative;background:#fbd0ab url(/sunset.png) center bottom/100% 100% no-repeat;color:var(--ink);height:clamp(53vw,100svh,70vw);padding:0 var(--edge)}
+header {position:relative;background:var(--sky,#abdfff);isolation:isolate;overflow:hidden;color:var(--ink);height:clamp(53vw,100svh,70vw);padding:0 var(--edge)}
 nav,.links,.actions,footer,summary {display:flex;align-items:center}
 nav {justify-content:space-between;height:12%;font-size:16px}
 .pixel {font:700 2rem "Pixelify Sans",monospace}
@@ -58,8 +58,8 @@ footer h2 {margin:0 auto 0 0}
   .btn {font-size:15px;padding:10px 14px}
 }
 @media(max-width:760px){
-  header {height:max(100svh,calc(385px + 73vw));background-size:auto 98vw;background-position:right bottom;isolation:isolate}
-  header:before {content:"";position:absolute;inset:auto 0 51vw;height:48vw;background:linear-gradient(#fbd0ab 30%,transparent);z-index:-1}
+  header {height:max(100svh,calc(385px + 73vw));}
+  header:before {content:"";position:absolute;inset:auto 0 51vw;height:48vw;background:linear-gradient(var(--sky,#abdfff) 30%,transparent);z-index:-1}
   nav {height:auto;padding-top:22px;flex-wrap:wrap}
   .logo {font-size:25px}
   .links {order:3;width:100%;justify-content:space-between;font-size:14px;margin-top:20px}
@@ -93,4 +93,15 @@ footer h2 {margin:0 auto 0 0}
     width:calc(98vw * 480 / 941);
     height:calc(98vw * 400 / 941);
   }
+}
+
+.landscape {position:absolute;right:0;bottom:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+.landscape canvas {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+header[data-phase=night] {color:#fff5df}
+header[data-phase=night] .resume, header[data-phase=night] .actions a:not(.primary) {color:var(--ink)}
+header[data-phase=night] .primary {border-color:#ffbd78}
+header[data-phase=night] .hello:before,header[data-phase=night] h1 span {color:#ffbf7d}
+header[data-phase=night] .fishing {filter:brightness(.78) saturate(.65) drop-shadow(0 0 1px #a8cfff)}
+@media(max-width:760px){
+  .landscape {height:98vw;width:calc(98vw * 1672 / 941)}
 }

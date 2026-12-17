@@ -80,11 +80,23 @@ function paint(c: CanvasRenderingContext2D, t:number) {
   const hookX=tipX+pull*(12+12*sin((t-3.2)*5));
   const hookY=166-103*pull+2*bob+bite;
 
-  // Lake ripples and the striped tail behind the seated cat.
+  // Project the rings onto the sea surface, centered on the float.
+  const foaming=(t>=2.4 && t<3.3) || (t>=5.82 && t<6.72);
+  const swell=foaming ? 1.6 : 1;
+  const surface=166+2*bob;
+
   for(let i=0;i<3;i++){
     const r=(t+i/3)%1;
-    dot(57-r*14,166+r*5,"#ffdb9e",round(9+28*r));
+    if(pull>.1 && !foaming) continue;
+    c.globalAlpha=(1-r)*.9;
+    for(let k=0;k<80;k++){
+      if(k%20<4) continue;
+      const angle=PI*k/40;
+      const radius=(5+16*r)*swell;
+      dot(62+radius*cos(angle),surface+radius*.19*sin(angle),"#fff9cf",2,1);
+    }
   }
+  c.globalAlpha=1;
   for(let i=0;i<22;i++){
     const x=192+i*1.45, y=130+4*sin(i*.22)-i*i*.035+sin(t*PI*4/7)*i*.24;
     dot(x,y,ink,9);
@@ -95,7 +107,7 @@ function paint(c: CanvasRenderingContext2D, t:number) {
   if(t>2 && t<2.22) dot(161,108+round(bob),palette.w,18,2);
 
   // Flex the pole between the paws and the line.
-  line(tipX,tipY,hookX,hookY,ink);
+  line(tipX,tipY,hookX,hookY,c.canvas.closest("header")?.dataset.phase==="night"?"#ccc7b7":ink);
   for(let i=0;i<=110;i++){
     const f=i/110;
     const x=172+(tipX-172)*f;
@@ -112,7 +124,7 @@ function paint(c: CanvasRenderingContext2D, t:number) {
   if(pull>0){
     c.save();
     c.beginPath();
-    c.rect(0,0,240,168);
+    c.rect(0,0,240,surface+1);
     c.clip();
     c.translate(round(hookX),round(hookY)+1);
     c.rotate(.36*sin(t*16));
@@ -123,7 +135,7 @@ function paint(c: CanvasRenderingContext2D, t:number) {
     const age=(t-start)/.68;
     if(age<0 || age>1) continue;
     for(let i=-4;i<=4;i++){
-      dot(62+i*age*12,166-age*(1-age)*(76+46*cos(i*4)),"#fff6c9",3);
+      dot(62+i*age*12,surface-age*(1-age)*(76+46*cos(i*4)),"#fff6c9",3);
     }
   }
   if(t>2.4 && t<3.35){

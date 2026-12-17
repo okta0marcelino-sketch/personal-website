@@ -1,3 +1,4 @@
+import Sky from "@/components/Sky";
 import FishingCat from "@/components/FishingCat";
 import { ArrowDown, ArrowUpRight, Download, ArrowUp } from "lucide-react";
 import TechStack from "@/components/TechStack";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main>
       <header id="about">
+        <Sky />
         <nav>
           <a className="pixel logo" href="#about">
             <svg aria-hidden="true" width="36" viewBox="0 0 18 16" fill="currentColor">
