@@ -1,3 +1,4 @@
+import ScrollButton from "@/components/ScrollButton";
 import Sky from "@/components/Sky";
 import FishingCat from "@/components/FishingCat";
 import { ArrowDown, ArrowUpRight, Download, ArrowUp } from "lucide-react";
@@ -54,6 +55,7 @@ export default function Home() {
         <a href="https://linkedin.com/in/marcelino-oktaviansyah-7b6767390">LinkedIn <ArrowUpRight/></a>
         <a href="#about">Top <ArrowUp/></a>
       </footer>
+      <ScrollButton />
     </main>
   );
 }
