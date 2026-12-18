@@ -21,7 +21,7 @@ export default function Home() {
               <path fill="#ffa459" d="M2 3h1v1h2v2h8V4h2V3h1v5h1v4h-2v1H3v-1H1V8h1z"/>
               <path d="M4 8h2v3H4zm8 0h2v3h-2zm-4 3h2v1H8z"/>
             </svg>
-            marcel.
+            okta.
           </a>
           <div className="links">
             <a href="#projects">Projects</a>
