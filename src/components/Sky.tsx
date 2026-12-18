@@ -1,6 +1,6 @@
 "use client";
 
-import { drawJetSki } from "./jetSki";
+import { createJetSki } from "./jetSki";
 import { useEffect, useRef } from "react";
 
 const skies = {
@@ -152,13 +152,19 @@ export default function Sky(){
   useEffect(()=>{
     const root=scene.current!;
     const header=root.parentElement!;
-    const [sky,land,water]=Array.from(root.querySelectorAll("canvas"),c=>c.getContext("2d")!);
+    const [sky,land,water,jet]=Array.from(root.querySelectorAll("canvas"),c=>c.getContext("2d")!);
     const motion=matchMedia("(prefers-reduced-motion: reduce)");
     const mobile=matchMedia("(max-width:760px)");
     const source=new Image();
     let phase:Phase|undefined;
     let timer:number|undefined;
+    const drawJetSki = createJetSki(jet);
+    let frame = 0;
     let visible=false;
+    function ride(){
+      drawJetSki(motion.matches ? 0 : performance.now()/1000, mobile.matches, phase==="night");
+      if (!motion.matches) frame = requestAnimationFrame(ride);
+    }
     function draw(){
       const now=clock();
       if(phase!==now.phase){
@@ -175,12 +181,14 @@ export default function Sky(){
         water.globalAlpha=.38+.34*sin(t*2+i);
         water.fillRect(round((i*137+t*4)%485),(i*i*17+i)%64,i%9+2,1);
       }
-      drawJetSki(water,t,mobile.matches,phase==="night");
+      if (motion.matches) drawJetSki(0,mobile.matches,phase==="night");
     }
     function refresh(){
       clearInterval(timer);
+      cancelAnimationFrame(frame);
       if(!visible) return;
       draw();
+      if (!motion.matches) ride();
       timer=window.setInterval(draw,motion.matches?15000:50);
     }
     source.onload=()=>terrain(land,source,clock().phase);
@@ -197,6 +205,7 @@ export default function Sky(){
       source.onload=null;
       observer.disconnect();
       clearInterval(timer);
+      cancelAnimationFrame(frame);
       motion.removeEventListener("change",refresh);
       mobile.removeEventListener("change",draw);
     };
@@ -205,5 +214,6 @@ export default function Sky(){
     <canvas width={836} height={470}/>
     <canvas width={1672} height={941}/>
     <canvas width={500} height={68} style={{top:"auto",width:"59.81%",height:"14.45%"}}/>
+    <canvas width={1500} height={204} style={{top:"auto",width:"59.81%",height:"14.45%"}}/>
   </div>;
 }

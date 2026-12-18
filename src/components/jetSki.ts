@@ -21,37 +21,64 @@ const colors:Record<string,string> = {
   x:"#14152d", d:"#333353", o:"#ff922c", r:"#f33347", w:"#f6fdff",
 };
 
-export function drawJetSki(ctx:CanvasRenderingContext2D,t:number,mobile:boolean,night:boolean){
-  // Start just outside the cropped mobile viewport. Hide behind the cliff at the end.
-  const start=mobile?330:-40;
-  const progress=(t/(mobile?9:15)+.38)%1;
-  const x=Math.round(start+(mobile?246:640)*progress);
-  const y=Math.round(22+3*Math.sin(t*1.7)+Math.sin(t*9));
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.globalAlpha=Math.min(1,Math.max(0,(473-x)/14));
-  ctx.fillStyle=night?"#97daf9":"#f2ffff";
-  for(let i=0;i<55;i++){
-    const age=(i*.618+t*1.9)%1;
-    const offset=Math.round(age*56);
-    const wave=Math.round(age*(i%2?5:-3)+Math.sin(i));
-    ctx.fillRect(6-offset,wave,2+i%5,1);
-    if(i%3===0) ctx.fillRect(7-Math.round(offset*.48),-Math.round(age*(1-age)*(18+i%17)),2,1);
-  }
-  ctx.fillStyle="#16284988";
-  ctx.fillRect(6,1,19,2);
-  sprite.forEach((row,j)=>{
-    for(let i=0;i<row.length;i++){
-      if(row[i]===".") continue;
-      ctx.fillStyle=colors[row[i]];
-      ctx.fillRect(i,j-sprite.length,1,1);
-    }
+// Cache the pixels together so subpixel motion never opens seams between them.
+function makeSprite() {
+  const image = document.createElement("canvas");
+  image.width = 32;
+  image.height = sprite.length;
+  const brush = image.getContext("2d")!;
+  sprite.forEach((row, y) => {
+    [...row].forEach((key, x) => {
+      if (key === ".") return;
+      brush.fillStyle = colors[key];
+      brush.fillRect(x, y, 1, 1);
+    });
   });
-  if(night){
-    ctx.fillStyle="#fff7ac";
-    ctx.fillRect(26,-5,3,2);
-    ctx.fillStyle="#fff7ac99";
-    ctx.fillRect(26,3,3,1);
-  }
-  ctx.restore();
+  return image;
+}
+
+export function createJetSki(ctx: CanvasRenderingContext2D) {
+  const image = makeSprite();
+  const surface = (x: number) => 24 + Math.sin(x * .047) * 1.2;
+  ctx.setTransform(3, 0, 0, 3, 0, 0);
+  ctx.imageSmoothingEnabled = false;
+
+  return (t: number, mobile: boolean, night: boolean) => {
+    // The whole hull starts beyond the left edge, including on narrow screens.
+    const start = mobile ? 319 : -36;
+    const speed = mobile ? 30 : 45;
+    const x = start + ((t * speed + (mobile ? 61 : 200)) % (578 - start));
+    const y = surface(x) + .43 * Math.sin(t * 6);
+    ctx.clearRect(0, 0, 500, 68);
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Two thin wakes spreading from the stern. Older foam stays on the water.
+    ctx.fillStyle = night ? "#a7dafa" : "#f4ffff";
+    for (let i = 0; i < 44; i++) {
+      const age = (i / 44 + t * speed / 64) % 1;
+      const dx = 5 - age * 64;
+      const dy = surface(x + dx) - y;
+      ctx.globalAlpha = .88 * (1 - age);
+      ctx.fillRect(dx, dy + age * 5, 4, .85);
+      ctx.fillRect(dx, dy - age * 3, 3, .65);
+    }
+    for (let i = 0; i < 14; i++) {
+      const age = (i / 14 + t * 1.65) % 1;
+      ctx.globalAlpha = 1 - age;
+      ctx.fillRect(6 - age * 24, -age * (1-age) * (12 + i%5*3), 1.6, 1);
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#16284988";
+    ctx.fillRect(5, 0, 21, 1.5);
+    ctx.drawImage(image, 0, -image.height);
+    if (night) {
+      ctx.fillStyle = "#fff7ac";
+      ctx.fillRect(26, -5, 3, 2);
+      ctx.fillStyle = "#fff7ac99";
+      ctx.fillRect(26, 3, 3, 1);
+    }
+    ctx.restore();
+  };
 }
