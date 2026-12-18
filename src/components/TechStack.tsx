@@ -1,6 +1,8 @@
 const STACK = [
   { name: "Go", category: "Backend" },
   { name: "Python", category: "AI & Backend" },
+  { name: "Java", category: "JVM Language" },
+  { name: "Kotlin", category: "Kotlin Multiplatform (KMP)" },
   { name: "TypeScript", category: "Full-Stack" },
   { name: "React / Next.js", category: "Frontend" },
   { name: "PostgreSQL", category: "pgvector, RLS" },

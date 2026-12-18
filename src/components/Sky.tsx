@@ -1,5 +1,6 @@
 "use client";
 
+import { drawJetSki } from "./jetSki";
 import { useEffect, useRef } from "react";
 
 const skies = {
@@ -174,6 +175,7 @@ export default function Sky(){
         water.globalAlpha=.38+.34*sin(t*2+i);
         water.fillRect(round((i*137+t*4)%485),(i*i*17+i)%64,i%9+2,1);
       }
+      drawJetSki(water,t,mobile.matches,phase==="night");
     }
     function refresh(){
       clearInterval(timer);

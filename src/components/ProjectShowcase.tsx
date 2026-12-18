@@ -6,6 +6,16 @@ const PROJECTS: {
   live?: string;
 }[] = [
   {
+    title: "isqris",
+    description: "Detects incoming QRIS payments so users can tell when money arrives.",
+    tags: ["Kotlin", "Kotlin Multiplatform", "QRIS"]
+  },
+  {
+    title: "itswallet",
+    description: "Helps users keep a record of income and expenses.",
+    tags: ["Kotlin", "Kotlin Multiplatform"]
+  },
+  {
     title: "kilatin.store: AI API Gateway",
     description: "OpenAI-compatible gateway routing to hundreds of AI models with streaming, fallback, auto-cheapest routing, a Rupiah double-entry wallet, per-request billing and Tripay payments.",
     tags: ["Go", "React", "PostgreSQL", "Tripay", "Docker", "Caddy"]
