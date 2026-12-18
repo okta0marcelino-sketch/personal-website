@@ -12,8 +12,8 @@ const PROJECTS: {
   },
   {
     title: "itswallet",
-    description: "Helps users keep a record of income and expenses.",
-    tags: ["Kotlin", "Kotlin Multiplatform"]
+    description: "Tracks income and expenses. The AI feature activates when spending exceeds the daily limit.",
+    tags: ["Kotlin", "Kotlin Multiplatform", "AI"]
   },
   {
     title: "kilatin.store: AI API Gateway",
