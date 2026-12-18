@@ -1,20 +1,14 @@
+import { lestariApps } from "@/lib/lestariApps";
+
 const PROJECTS: {
   title: string;
+  company?: string;
   description: string;
   tags: string[];
   github?: string;
   live?: string;
 }[] = [
-  {
-    title: "isqris",
-    description: "Detects incoming QRIS payments so users can tell when money arrives.",
-    tags: ["Kotlin", "Kotlin Multiplatform", "QRIS"]
-  },
-  {
-    title: "itswallet",
-    description: "Tracks income and expenses. The AI feature activates when spending exceeds the daily limit.",
-    tags: ["Kotlin", "Kotlin Multiplatform", "AI"]
-  },
+  ...lestariApps,
   {
     title: "kilatin.store: AI API Gateway",
     description: "OpenAI-compatible gateway routing to hundreds of AI models with streaming, fallback, auto-cheapest routing, a Rupiah double-entry wallet, per-request billing and Tripay payments.",
@@ -54,7 +48,7 @@ export default function ProjectShowcase() {
       {PROJECTS.map((project, index) => (
         <article key={project.title}>
           <span className="pixel">0{index + 1}</span>
-          <h3>{project.title}</h3>
+          <h3>{project.title}{project.company && <small>{project.company}</small>}</h3>
           <div><p>{project.description}</p><small>{project.tags.join(" / ")}</small></div>
         </article>
       ))}

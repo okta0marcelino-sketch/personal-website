@@ -1,3 +1,5 @@
+import { lestariApps } from "@/lib/lestariApps";
+
 interface Project {
   title: string;
   points: string[];
@@ -18,8 +20,12 @@ const EXPERIENCES: Job[] = [
     company: "Lestari Informatika",
     period: "Feb 2020 – Present",
     summary:
-      "Build and run production web platforms end to end: backend, frontend, payments, infrastructure and AI integrations",
+      "Build and run apps and web platforms end to end: backend, frontend, payments, infrastructure and AI integrations",
     projects: [
+      ...lestariApps.map(app => ({
+        title: app.title + " (Kotlin Multiplatform)",
+        points: [app.description],
+      })),
       {
         title: "kilatin.store: AI API gateway (Go, React)",
         points: [
