@@ -22,7 +22,7 @@ export default function RootLayout({
     "@type": "Person",
     name: "Marcelino Oktaviansyah",
     jobTitle: "AI Engineer, Full-Stack Engineer and SDET",
-    url: "https://oktamarcel.vercel.app",
+    url: "https://oktamarcel.my.id",
     sameAs: [
       "https://linkedin.com/in/marcelino-oktaviansyah-7b6767390"
     ]
