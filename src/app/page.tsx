@@ -1,3 +1,4 @@
+import Welcome from "@/components/Welcome";
 import ScrollButton from "@/components/ScrollButton";
 import Sky from "@/components/Sky";
 import FishingCat from "@/components/FishingCat";
@@ -12,6 +13,7 @@ const whatsapp = "https://wa.me/6281324969451";
 export default function Home() {
   return (
     <main>
+      <Welcome />
       <header id="about">
         <Sky />
         <nav>

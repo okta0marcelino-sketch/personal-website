@@ -1,0 +1,46 @@
+.welcome {
+  position:fixed;
+  inset:0;
+  z-index:10;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(#121129 8%,#2d2452 58%,#a15879 88%,#ffad73);
+  color:#fff4df;
+  font-family:"Pixelify Sans",monospace;
+  text-align:center;
+  animation:failsafe 5s step-end forwards;
+}
+@keyframes failsafe {to {visibility:hidden}}
+.welcome[data-ready=true] {animation:reveal .34s .18s ease-in forwards}
+@keyframes reveal {to {transform:translateY(-101%)}}
+@media (scripting: none) { .welcome {display:none} }
+@media (scripting: enabled) {
+  .welcome ~ * {interactivity:inert;animation:enable 5s step-end forwards}
+  :global(html):has(.welcome) {overflow:hidden;animation:unlock 5s step-end forwards}
+}
+@keyframes enable {to {interactivity:auto}}
+@keyframes unlock {to {overflow:auto}}
+.sky,.hills,.sky span {position:absolute}
+.sky {inset:0;overflow:hidden}
+.hills {bottom:0;left:0;width:100%;height:20%}
+.sky span {background:#fff2ce;width:2px;height:2px;animation:glow 2s infinite alternate}
+.sky span:nth-child(7n) {box-shadow:0 2px #ffe99a,0 -2px #ffe99a,2px 0 #ffe99a,-2px 0 #ffe99a}
+@keyframes glow {from {opacity:.2} to {opacity:.95}}
+.center {position:relative;line-height:1.05}
+.cat {width:clamp(78px,17vmin,142px);display:block;margin:0 auto 12px}
+.paw {transform-origin:26px 28px;animation:wave .4s steps(5) infinite alternate}
+.eyes {transform-origin:0 16px;animation:blink 1.6s step-end infinite}
+@keyframes wave {to {transform:rotate(21deg)}}
+@keyframes blink {45% {transform:scaleY(.2)} 52% {transform:none}}
+.center p {font-size:clamp(19px,3.4vmin,28px);color:#ffd299}
+.center strong {display:block;font-size:clamp(32px,min(12vw,11vh),100px);letter-spacing:-.055em;text-shadow:0 5px #191229}
+.center strong span {color:#ffac67}
+.track {width:min(56vw,270px);margin:clamp(18px,4vh,40px) auto 0;padding:4px;background:#201831;outline:2px solid #fff4df}
+.track div {height:12px;background:repeating-linear-gradient(to right,#ffba71 0 10px,transparent 10px 13px);animation:load 1.35s steps(16) forwards}
+@keyframes load {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0 12% 0 0)}}
+.welcome[data-ready=true] .track div {animation:none}
+.skip {position:absolute;top:calc(12px + env(safe-area-inset-top));right:4vw;padding:13px;background:none;border:0;color:inherit;font:600 15px "Space Grotesk Variable",sans-serif;cursor:pointer}
+.skip:hover {text-decoration:underline}
+@media(prefers-reduced-motion:reduce){
+  .welcome[data-ready=true],.track div,.sky span,.paw,.eyes {animation:none}
+}
